@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
     "/reader/api/convert": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/(reading)/reader/api/convert": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
   },
+  // The family history archive is its own Vercel project, deployed from the
+  // private repo nabeelhyatt/hyatt-family-history. It is one self-contained page.
+  async rewrites() {
+    return [{ source: "/history", destination: "https://hyatt-family-history.vercel.app/" }];
+  },
 };
 
 export default nextConfig;

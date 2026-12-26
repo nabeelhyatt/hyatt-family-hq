@@ -46,6 +46,10 @@ export async function updateSession(request: NextRequest) {
     // The family-status feed is intentionally public (no login) so the family
     // assistant can read it on a schedule — see src/app/family-status/route.ts.
     !request.nextUrl.pathname.startsWith("/family-status") &&
+    // The family history archive is shared with relatives who have no login
+    // here. The page is encrypted and asks for its own password. See the
+    // /history rewrite in next.config.ts.
+    request.nextUrl.pathname !== "/history" &&
     // The cron sync endpoint authenticates itself with a bearer secret (it's
     // called by pg_cron, which has no session) — see
     // src/app/api/cron/calendar-sync/route.ts.
