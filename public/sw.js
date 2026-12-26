@@ -18,7 +18,7 @@
 //                    paint (SyncTrigger → router.refresh), so a flash of
 //                    last-known content is the intended native feel.
 //
-// Never cached (always network): /login, /auth/*, /api/*, /family-status, any
+// Never cached (always network): /login, /auth/*, /api/*, /family-status, /history, any
 // non-GET, cross-origin, redirected, or non-200 response — so auth and writes are
 // never served stale. RSC payloads for in-app navigation (mode !== "navigate")
 // fall through to the network untouched, so client-side transitions stay fresh.
@@ -59,7 +59,9 @@ function isBypassedPath(pathname) {
     pathname.startsWith("/login") ||
     pathname.startsWith("/auth/") ||
     pathname.startsWith("/api/") ||
-    pathname.startsWith("/family-status")
+    pathname.startsWith("/family-status") ||
+    // A large standalone page that is replaced whole when it changes.
+    pathname === "/history"
   );
 }
 
